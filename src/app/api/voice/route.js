@@ -21,6 +21,5 @@ export async function POST(req) {
 }
 
 export async function GET(req) {
-  // Allow browser + Twilio testing
   return POST(req);
 }

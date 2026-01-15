@@ -3,10 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import MapModal from "@/components/MapModal";
 import ConversationPanel from "@/components/ConversationPanel";
-
-/* =====================
-   HELPERS
-===================== */
 function getDistanceKm(lat1, lng1, lat2, lng2) {
   const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -22,9 +18,6 @@ function getDistanceKm(lat1, lng1, lat2, lng2) {
 }
 
 export default function Demo() {
-  /* =====================
-     STATE
-  ===================== */
   const [messages, setMessages] = useState([
     { role: "ai", text: "Hello! What are you looking for nearby?" },
   ]);
@@ -45,9 +38,6 @@ export default function Demo() {
 
   const recognitionRef = useRef(null);
 
-  /* =====================
-     LOAD SAVED PLACES
-  ===================== */
   useEffect(() => {
     const s = JSON.parse(localStorage.getItem("savedPlaces") || "[]");
     setSaved(s);
@@ -61,10 +51,6 @@ export default function Demo() {
     setSaved(next);
     localStorage.setItem("savedPlaces", JSON.stringify(next));
   }
-
-  /* =====================
-     LOCATION
-  ===================== */
   useEffect(() => {
     navigator.geolocation.getCurrentPosition(
       (pos) =>
@@ -76,9 +62,6 @@ export default function Demo() {
     );
   }, []);
 
-  /* =====================
-     AUTO-OPEN / AUTO-CLOSE DROPDOWN
-  ===================== */
   useEffect(() => {
     if (rankedPlaces.length > 0) {
       setOpenDropdown(true);
@@ -91,9 +74,7 @@ export default function Demo() {
     }
   }, [showMap]);
 
-  /* =====================
-     SPEECH RECOGNITION
-  ===================== */
+
   useEffect(() => {
     if (!("webkitSpeechRecognition" in window)) return;
 
@@ -113,9 +94,6 @@ export default function Demo() {
     recognitionRef.current = recognition;
   }, []);
 
-  /* =====================
-     SPEECH OUTPUT
-  ===================== */
   function speak(text) {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -129,9 +107,6 @@ export default function Demo() {
     speechSynthesis.speak(u);
   }
 
-  /* =====================
-     SEND MESSAGE
-  ===================== */
   async function sendMessage(text) {
     if (!text.trim()) return;
 
@@ -181,10 +156,6 @@ export default function Demo() {
     setMessages((m) => [...m, { role: "ai", text: reply }]);
     speak(reply);
   }
-
-  /* =====================
-     UI
-  ===================== */
   return (
     <div className="max-w-3xl mx-auto text-white flex flex-col items-center">
       <h1 className="text-4xl font-bold mb-2">Bookora AI</h1>
@@ -211,7 +182,6 @@ export default function Demo() {
         onClose={() => setOpenConversation(false)}
       />
 
-      {/* INPUT */}
       <div className="w-full mt-1">
         <div className="flex items-center gap-2 bg-black/40 border border-white/10 rounded-full px-4 py-3 shadow-xl">
           <input
@@ -252,7 +222,6 @@ export default function Demo() {
         </div>
       </div>
 
-      {/* RESULTS DROPDOWN */}
       {rankedPlaces.length > 0 && (
         <div className="w-full mt-1">
           <button
@@ -306,7 +275,7 @@ export default function Demo() {
                       onClick={() => {
                         setSelectedPlace(p);
                         setShowMap(true);
-                        setOpenDropdown(false); // ✅ auto-close when map opens
+                        setOpenDropdown(false);
                       }}
                     >
                       <div className="font-medium">

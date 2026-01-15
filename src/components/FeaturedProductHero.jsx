@@ -42,12 +42,10 @@ export default function FeaturedProductHero({ onComplete }) {
         `,
       }}
     >
-      {/* AI INPUT */}
       <div className="absolute z-50 top-6 w-full p-6 ">
         <Demo />
       </div>
 
-      {/* CARD */}
       <div className="relative w-[700px] h-[480px] rounded-[40px] overflow-hidden">
         {/* BIG TEXT */}
         {/* <AnimatePresence mode="wait">

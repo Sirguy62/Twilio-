@@ -5,8 +5,6 @@ import { useEffect, useRef } from "react";
 
 export default function ConversationPanel({ messages, open, onClose }) {
   const bottomRef = useRef(null);
-
-  // Auto-scroll to latest
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, open]);
@@ -29,7 +27,6 @@ export default function ConversationPanel({ messages, open, onClose }) {
             overflow-hidden
           "
         >
-          {/* HEADER */}
           <div className="flex items-center justify-between px-4 py-2 border-b border-white/10">
             <p className="text-sm opacity-70">Conversation</p>
             <button
@@ -40,7 +37,6 @@ export default function ConversationPanel({ messages, open, onClose }) {
             </button>
           </div>
 
-          {/* MESSAGES */}
           <div className="overflow-y-auto max-h-[220px] px-4 py-3 space-y-2 text-sm">
             {messages.map((m, i) => (
               <div

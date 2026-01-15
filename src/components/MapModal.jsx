@@ -25,7 +25,6 @@ export default function MapModal({
         exit={{ opacity: 0 }}
         onClick={onClose}
       >
-        {/* MODAL */}
         <motion.div
           className="relative w-[95%] max-w-3xl h-[75vh] bg-[#0b0b0b] rounded-2xl overflow-hidden shadow-2xl"
           initial={{ scale: 0.95, y: 30 }}
@@ -34,12 +33,10 @@ export default function MapModal({
           transition={{ duration: 0.25, ease: "easeOut" }}
           onClick={(e) => e.stopPropagation()}
         >
-          {/* HEADER */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
             <h3 className="text-white font-semibold text-sm">Directions</h3>
 
             <div className="flex items-center gap-2">
-              {/* MODE TOGGLE */}
               <button
                 onClick={() => setMode("driving")}
                 className={`px-3 py-1 text-xs rounded-full transition ${
@@ -62,7 +59,6 @@ export default function MapModal({
                 🚶 Walking
               </button>
 
-              {/* CLOSE */}
               <button
                 onClick={onClose}
                 className="ml-2 text-white/60 hover:text-white text-lg"
@@ -72,7 +68,6 @@ export default function MapModal({
             </div>
           </div>
 
-          {/* MAP */}
           <iframe
             key={travelMode}
             src={mapUrl}
