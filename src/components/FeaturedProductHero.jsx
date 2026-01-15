@@ -43,7 +43,7 @@ export default function FeaturedProductHero({ onComplete }) {
       }}
     >
       {/* AI INPUT */}
-      <div className="absolute z-50 top-6 w-full p-6">
+      <div className="absolute z-50 top-6 w-full p-6 ">
         <Demo />
       </div>
 
@@ -86,14 +86,23 @@ export default function FeaturedProductHero({ onComplete }) {
             <Image
               src={product.image}
               alt={product.text}
+              width={300}
+              height={300}
+              priority
+              className="block md:hidden"
+            />
+            <Image
+              src={product.image}
+              alt={product.text}
               width={420}
               height={420}
               priority
+              className="hidden md:block"
             />
           </motion.div>
         </AnimatePresence>
       </div>
-      <div className="absolute bottom-30 md:bottom-15 p-6 max-w-160">
+      <div className="absolute bottom-15 md:bottom-15 p-6 max-w-160">
         <h1 className="font-bold ">
           BookoraAI is an intelligent voice enabled and text prompt location
           assistant that can help you discover and compare nearby places. You
